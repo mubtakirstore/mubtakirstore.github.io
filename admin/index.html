@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة أكواد متجر مبتكر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#5a7dc3;--g:#62a68b;--ink:#1d2b45;--mute:#6b7890;--line:#e3e9f2;--bg:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:16px}
+header{background:linear-gradient(to left,#62a68b,#5b98a9 50%,#5a7dc3);color:#fff;padding:18px 16px}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px}
+label{display:block;font-weight:700;margin:8px 0 4px;font-size:14.5px}
+input,select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:700 15px Tajawal,system-ui,sans-serif;border:0;border-radius:11px;padding:11px 14px;cursor:pointer;background:#eef2f8;color:var(--ink)}
+button.p{background:linear-gradient(90deg,#5a7dc3,#5b98a9);color:#fff}button.s{padding:7px 10px;font-size:13.5px}
+button.r{background:#fdecea;color:#b3261e}button.k{background:#e6f4ec;color:#1f7a4d}
+.out{margin-top:10px;background:#f7f9fc;border:1px dashed #c9d5e6;border-radius:12px;padding:10px;font:600 15px/1.9 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;white-space:pre-wrap;max-height:240px;overflow:auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.st div{background:#f7f9fc;border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:22px}.st span{font-size:12.5px;color:var(--mute)}
+@media(max-width:560px){.st{grid-template-columns:repeat(2,1fr)}}
+.it{border:1px solid var(--line);border-radius:13px;padding:11px;margin-top:8px}.it.off{opacity:.55;background:#fafafa}
+.it .h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font:800 16px ui-monospace,Menlo,monospace;direction:ltr;letter-spacing:1px}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:999px;background:#eef2f8;color:#38507a}.tag.u{background:#e6f4ec;color:#1f7a4d}.tag.f{background:#fff1e0;color:#9a5b00}.tag.x{background:#fdecea;color:#b3261e}
+.dv{font-size:13.5px;color:var(--mute);margin-top:5px;line-height:1.7}
+#msg{position:fixed;bottom:16px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none}#msg.on{opacity:1}
+.nt{display:flex;gap:8px;margin-top:8px}.nt input{flex:1;padding:8px 10px;font-size:14.5px}
+.hint{font-size:13.5px;color:var(--mute);line-height:1.8;margin:6px 0 0}
+</style>
+</head>
+<body>
+<header><h1>لوحة أكواد متجر مبتكر</h1><p>توليد أكواد التفعيل ومتابعة الأجهزة — لكِ وحدكِ</p></header>
+<main>
+<section class="card" id="login">
+ <h2>الدخول</h2>
+ <label for="w">رابط الخادم (Worker)</label><input id="w" dir="ltr" placeholder="https://mubtakir.xxxx.workers.dev">
+ <label for="pw">كلمة مرور الإدارة</label><input id="pw" type="password" dir="ltr">
+ <div class="bar"><button class="p" id="in">دخول</button></div>
+ <p class="hint">كلمة المرور هي التي وضعتِها في Cloudflare باسم ADMIN_PASS. لا تُحفظ إلا في هذه الجلسة.</p>
+</section>
+
+<div id="app" hidden>
+<section class="card">
+ <h2>توليد أكواد إضافية (عند الحاجة فقط)</h2>
+ <p class="hint" style="margin-top:0">أكواد كل منتج تصلكِ جاهزة في ملف مع المنتج، ترفعينها في سلّة عند رفعه. استخدمي هذا القسم فقط إن نفدت الأكواد أو احتجتِ كودًا لمشترية بعينها.</p>
+ <div class="row">
+  <div><label for="pr">المنتج</label><select id="pr"><option value="taqarir">مُعدّ التقارير الذكي (6 أشهر)</option><option value="school10">اشتراك مدرسة – 10 معلمين</option><option value="school20">اشتراك مدرسة – 20 معلمًا</option><option value="school30">اشتراك مدرسة – 30 معلمًا</option><option value="school">اشتراك مدرسة – عدد خاص</option><option value="lesson">مُعدّ تقرير الدرس (قديم، دائم)</option><option value="taqreeri">تقريري الذكي (قديم، دائم)</option><option value="all">باقة (دائم)</option></select></div>
+  <div><label for="n">العدد</label><input id="n" type="number" min="1" max="200" value="10"></div>
+ </div>
+ <div class="row" id="schBox" hidden><div><label for="sn">اسم المدرسة أو الجهة</label><input id="sn" placeholder="يظهر للمعلمين داخل البرنامج"></div><div id="seatBox"><label for="seats">عدد المعلمين</label><input id="seats" type="number" min="2" max="500" value="40"></div></div>
+ <label for="nt">ملاحظة (اختياري)</label><input id="nt" placeholder="مثال: دفعة سلة – ديسمبر">
+ <div class="bar"><button class="p" id="mk">✦ توليد الأكواد</button></div>
+ <div id="newBox" hidden>
+  <div class="out" id="out"></div>
+  <div class="bar"><button id="cp">نسخ الكل</button><button id="csv">تنزيل ملف للسلة (CSV)</button></div>
+  <p class="hint">ارفعي هذه الأكواد في سلة ضمن منتج «بطاقة رقمية/أكواد»، فيصل كل مشترية كودٌ واحد تلقائيًا.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>الأكواد</h2>
+ <div class="st" id="st"></div>
+ <div class="row"><input id="q" placeholder="ابحثي بالكود أو رقم الجوال أو الملاحظة"><select id="fl"><option value="">الكل</option><option value="free">لم يُفعَّل بعد</option><option value="used">مستخدم</option><option value="full">ممتلئ (جهازان)</option><option value="off">موقوف</option><option value="exp">اشتراك منتهٍ</option><option value="soon">ينتهي خلال أسبوعين</option></select></div>
+ <div class="row" style="margin-top:8px"><input id="one" dir="ltr" placeholder="كود معيّن: 12345-67890"><div class="bar" style="margin:0"><button class="s" onclick="act('reset',$('one').value)">إعادة تعيين أجهزته</button><button class="s r" onclick="act('toggle',$('one').value)">إيقاف/تفعيل</button><button class="s k" onclick="act('extend',$('one').value)">تمديد 6 أشهر</button></div></div>
+ <p class="hint">الأكواد تظهر في القائمة بعد أن تفعّلها المشترية. ولإيقاف كود أو إعادة تعيينه قبل ظهوره اكتبيه في الخانة أعلاه.</p>
+ <div class="bar"><button id="rf">↻ تحديث</button><button id="exAll">تنزيل كل الأكواد (CSV)</button></div>
+ <div id="list"></div>
+</section>
+</div>
+</main>
+<div id="msg"></div>
+<script src="../config.js"></script>
+<script>
+const $=id=>document.getElementById(id);let W='',PW='',ITEMS=[],MAX=2;
+const PN={school10:'مدرسة – 10 معلمين',school20:'مدرسة – 20 معلمًا',school30:'مدرسة – 30 معلمًا',school:'مدرسة – عدد خاص',taqarir:'التقارير الذكي (6 أشهر)',lesson:'تقرير الدرس (دائم)',taqreeri:'تقريري الذكي (دائم)',all:'باقة (دائم)'};
+const fd=t=>new Date(t).toLocaleDateString('ar-SA-u-nu-latn');const isX=i=>i.exp&&Date.now()>i.exp;
+function toast(t){const m=$('msg');m.textContent=t;m.classList.add('on');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('on'),2200)}
+async function api(path,body){const r=await fetch(W+'/admin/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-Admin':PW},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({ok:false}));if(j.err==='admin')throw new Error('كلمة المرور غير صحيحة');return j}
+try{$('w').value=localStorage.getItem('mbk_admin_w')||window.MBK_WORKER||'';PW=sessionStorage.getItem('mbk_admin_p')||''}catch(e){}
+$('in').onclick=async()=>{W=$('w').value.trim().replace(/\/$/,'');PW=$('pw').value||PW;if(!W||!PW){toast('أدخلي الرابط وكلمة المرور');return}
+ try{const j=await api('list');if(!j.ok)throw new Error('تعذّر الاتصال');try{localStorage.setItem('mbk_admin_w',W);sessionStorage.setItem('mbk_admin_p',PW)}catch(e){}
+  $('login').hidden=true;$('app').hidden=false;ITEMS=j.items;MAX=j.max||2;draw()}catch(e){toast(e.message||'تعذّر الاتصال')}};
+if($('w').value&&PW)$('in').click();
+let NEW=[];
+$('pr').onchange=()=>{const v=$('pr').value;$('schBox').hidden=!/^school/.test(v);$('seatBox').hidden=v!=='school'};
+$('mk').onclick=async e=>{e.target.disabled=true;try{const j=await api('create',{product:$('pr').value,count:+$('n').value,note:$('nt').value,school:$('sn').value,seats:+$('seats').value});if(j.ok){NEW=j.codes;$('out').textContent=NEW.join('\n');$('newBox').hidden=false;toast('تم توليد '+NEW.length+' كود');load()}}catch(x){toast(x.message)}e.target.disabled=false};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(NEW.join('\n'));toast('تم النسخ')}catch(e){toast('انسخيها يدويًا')}};
+function dl(name,rows){const b=new Blob(['﻿'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+$('csv').onclick=()=>dl('codes-'+Date.now()+'.csv',[['code'],...NEW.map(c=>[c])]);
+$('exAll').onclick=()=>dl('all-codes.csv',[['الكود','الجوال','المنتج','الأجهزة','الحالة','ملاحظة','تاريخ الإنشاء','نهاية الاشتراك'],...ITEMS.map(i=>[i.code,i.ph||'',PN[i.p]||i.p,(i.d||[]).length,i.x?'موقوف':'فعّال',i.n||'',fd(i.t),i.exp?fd(i.exp):'دائم'])]);
+async function load(){try{const j=await api('list');if(j.ok){ITEMS=j.items;draw()}}catch(e){toast(e.message)}}
+$('rf').onclick=load;$('q').oninput=draw;$('fl').onchange=draw;
+function draw(){const q=$('q').value.trim().toUpperCase(),f=$('fl').value;
+ const used=ITEMS.filter(i=>(i.d||[]).length),full=ITEMS.filter(i=>(i.d||[]).length>=(i.max||MAX)),off=ITEMS.filter(i=>i.x);
+ $('st').innerHTML=`<div><b>${ITEMS.length}</b><span>أكواد مسجّلة</span></div><div><b>${ITEMS.length-used.length}</b><span>لم يُفعَّل بعد</span></div><div><b>${used.length}</b><span>مستخدم</span></div><div><b>${off.length}</b><span>موقوف</span></div>`;
+ const L=ITEMS.filter(i=>{const n=(i.d||[]).length;if(f==='free'&&n)return false;if(f==='used'&&!n)return false;if(f==='full'&&n<(i.max||MAX))return false;if(f==='off'&&!i.x)return false;if(f==='exp'&&!isX(i))return false;if(f==='soon'&&!(i.exp&&!isX(i)&&i.exp-Date.now()<14*864e5))return false;return !q||i.code.includes(q)||(i.ph||'').includes(q)||(i.n||'').toUpperCase().includes(q)});
+ $('list').innerHTML=L.slice(0,300).map(i=>{const n=(i.d||[]).length;const tag=i.x?'<span class="tag x">موقوف</span>':isX(i)?'<span class="tag x">اشتراك منتهٍ</span>':n>=(i.max||MAX)?'<span class="tag f">ممتلئ</span>':n?'<span class="tag u">مستخدم</span>':'<span class="tag">جديد</span>';
+  return `<div class="it${i.x?' off':''}"><div class="h"><span class="code">${i.code}</span><span><span class="tag">${PN[i.p]||i.p}</span> ${tag}</span></div>
+  <div class="dv">📱 الجوال: <b dir="ltr">${i.ph||'—'}</b>${i.exp?' · الاشتراك حتى <b>'+fd(i.exp)+'</b>':i.p==='taqarir'?' · تبدأ الأشهر الستة من أول تفعيل':' · دائم'}<br>${/^school/.test(i.p)?'المعلمون':'الأجهزة'}: ${n} من ${i.max||MAX}${i.sn?' · '+i.sn.replace(/</g,'&lt;'):''}${n?' — '+i.d.map(d=>d.ua+' ('+new Date(d.at).toLocaleDateString('ar-SA-u-nu-latn')+')').join('، '):''}</div>
+  <div class="nt"><input id="n_${i.code}" value="${(i.n||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" placeholder="اكتبي هنا رسالة أو اسم المعلمة / رقم طلبها"><button class="s k" onclick="saveNote('${i.code}')">💾 حفظ</button></div>
+  <div class="bar"><button class="s" onclick="act('reset','${i.code}')">إعادة تعيين الأجهزة</button><button class="s ${i.x?'k':'r'}" onclick="act('toggle','${i.code}')">${i.x?'إعادة التفعيل':'إيقاف الكود'}</button><button class="s" onclick="act('resetphone','${i.code}')">تغيير رقم الجوال</button><button class="s" onclick="cp1('${i.code}')">نسخ</button>${i.p==='taqarir'||/^school/.test(i.p)?`<button class="s k" onclick="act('extend','${i.code}')">تمديد 6 أشهر</button>`:''}${/^school/.test(i.p)?`<button class="s" onclick="setSeats('${i.code}',${i.max||10})">عدد المعلمين</button>`:''}</div></div>`}).join('')||'<p class="hint">لا توجد أكواد.</p>'}
+let ARM='';async function act(a,code){code=String(code||'').trim();if(!code){toast('اكتبي الكود');return}if((a==='reset'||a==='resetphone'||a==='extend')&&ARM!==a+code){ARM=a+code;toast(a==='reset'?'اضغطي «إعادة تعيين الأجهزة» مرة ثانية للتأكيد':a==='extend'?'اضغطي «تمديد 6 أشهر» مرة ثانية للتأكيد':'اضغطي «تغيير رقم الجوال» مرة ثانية للتأكيد');setTimeout(()=>{if(ARM===a+code)ARM=''},4000);return}ARM='';try{const j=await api(a,{code});if(j.ok){toast(j.exp?'تم — الاشتراك حتى '+fd(j.exp):'تم');load()}else toast('الكود غير صحيح')}catch(e){toast(e.message)}}
+async function saveNote(c){try{const j=await api('note',{code:c,note:document.getElementById('n_'+c).value});if(j.ok){toast('تم الحفظ ✓');const it=ITEMS.find(x=>x.code===c);if(it)it.n=document.getElementById('n_'+c).value}}catch(e){toast(e.message)}}
+async function setSeats(c,m){const v=prompt('عدد المعلمين المسموح لهذا الكود:',m);if(!v)return;try{const j=await api('seats',{code:c,seats:+v});if(j.ok){toast('تم — العدد الآن '+j.max);load()}else toast('تعذّر التعديل')}catch(e){toast(e.message)}}
+async function cp1(c){try{await navigator.clipboard.writeText(c);toast('تم النسخ')}catch(e){}}
+</script>
+</body>
+</html>
