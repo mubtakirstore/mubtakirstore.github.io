@@ -30,6 +30,8 @@ button.r{background:#fdecea;color:#b3261e}button.k{background:#e6f4ec;color:#1f7
 .dv{font-size:13.5px;color:var(--mute);margin-top:5px;line-height:1.7}
 #msg{position:fixed;bottom:16px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none}#msg.on{opacity:1}
 .nt{display:flex;gap:8px;margin-top:8px}.nt input{flex:1;padding:8px 10px;font-size:14.5px}
+.warn{background:#fff1e0;color:#7a4700!important;border-radius:11px;padding:9px 12px;white-space:pre-line;font-weight:700}.wrap{white-space:normal}
+[hidden]{display:none!important}
 .hint{font-size:13.5px;color:var(--mute);line-height:1.8;margin:6px 0 0}
 </style>
 </head>
@@ -63,12 +65,21 @@ button.r{background:#fdecea;color:#b3261e}button.k{background:#e6f4ec;color:#1f7
 </section>
 
 <section class="card">
+ <h2>استهلاك الذكاء اليوم</h2>
+ <div class="st" id="ai"></div>
+ <p class="hint warn" id="aiW" hidden></p>
+ <p class="hint" id="aiH"></p>
+</section>
+
+<section class="card">
  <h2>الأكواد</h2>
  <div class="st" id="st"></div>
  <div class="row"><input id="q" placeholder="ابحثي بالكود أو رقم الجوال أو الملاحظة"><select id="fl"><option value="">الكل</option><option value="free">لم يُفعَّل بعد</option><option value="used">مستخدم</option><option value="full">ممتلئ (جهازان)</option><option value="off">موقوف</option><option value="exp">اشتراك منتهٍ</option><option value="soon">ينتهي خلال أسبوعين</option></select></div>
  <div class="row" style="margin-top:8px"><input id="one" dir="ltr" placeholder="كود معيّن: 12345-67890"><div class="bar" style="margin:0"><button class="s" onclick="act('reset',$('one').value)">إعادة تعيين أجهزته</button><button class="s r" onclick="act('toggle',$('one').value)">إيقاف/تفعيل</button><button class="s k" onclick="act('extend',$('one').value)">تمديد 6 أشهر</button></div></div>
  <p class="hint">الأكواد تظهر في القائمة بعد أن تفعّلها المشترية. ولإيقاف كود أو إعادة تعيينه قبل ظهوره اكتبيه في الخانة أعلاه.</p>
- <div class="bar"><button id="rf">↻ تحديث</button><button id="exAll">تنزيل كل الأكواد (CSV)</button></div>
+ <div class="bar"><button id="rf">↻ تحديث</button><button id="exAll">تنزيل كل الأكواد (CSV)</button><button onclick="$('imp').click()">استعادة من نسخة احتياطية</button><input type="file" id="imp" accept=".json,application/json" hidden></div>
+ <p class="hint" id="impO" hidden></p>
+ <p class="hint">الاستعادة تعيد الأكواد الناقصة فقط ولا تغيّر الموجود. ملفاتها في Drive داخل «نسخ أكواد متجر مبتكر».</p>
  <div id="list"></div>
 </section>
 </div>
@@ -84,7 +95,16 @@ async function api(path,body){const r=await fetch(W+'/admin/'+path,{method:body?
 try{$('w').value=localStorage.getItem('mbk_admin_w')||window.MBK_WORKER||'';PW=sessionStorage.getItem('mbk_admin_p')||''}catch(e){}
 $('in').onclick=async()=>{W=$('w').value.trim().replace(/\/$/,'');PW=$('pw').value||PW;if(!W||!PW){toast('أدخلي الرابط وكلمة المرور');return}
  try{const j=await api('list');if(!j.ok)throw new Error('تعذّر الاتصال');try{localStorage.setItem('mbk_admin_w',W);sessionStorage.setItem('mbk_admin_p',PW)}catch(e){}
-  $('login').hidden=true;$('app').hidden=false;ITEMS=j.items;MAX=j.max||2;draw()}catch(e){toast(e.message||'تعذّر الاتصال')}};
+  $('login').hidden=true;$('app').hidden=false;ITEMS=j.items;MAX=j.max||2;draw();ai()}catch(e){toast(e.message||'تعذّر الاتصال')}};
+async function ai(){try{const s=await api('stats');if(!s.ok){$('ai').innerHTML='';$('aiH').textContent='يظهر العدّاد بعد تحديث كود الخادم.';return}
+ const t=s.today,y=s.yesterday,mb=(s.space||0)/1048576,mx=(s.spaceMax||1)/1048576;
+ $('ai').innerHTML=`<div><b>${t[2]}</b><span>من رصيد Claude اليوم</span></div><div><b>${t[1]}</b><span>من الاحتياطي المجاني</span></div><div><b>${Math.max(0,t[0]-t[1]-t[2])}</b><span>لم يكتمل</span></div><div><b>${(mb/mx*100).toFixed(mb/mx<.1?1:0)}%</b><span>مساحة صور الباركود</span></div>`;
+ const w=[];if(s.alert==='credit')w.push('⚠️ رصيد Claude نفد أو توقف. البرنامج يعمل الآن بالاحتياطي المجاني'+(s.ai?'':' غير المربوط، فالذكاء متوقف')+'. اشحني الرصيد ليعود إلى وضعه.');if(s.alert==='space'||mb>mx*.9)w.push('⚠️ مساحة صور الباركود قاربت الامتلاء.');if(!s.ai)w.push('⚠️ الاحتياطي المجاني غير مربوط: Bindings ثم Workers AI باسم AI.');
+ $('aiW').hidden=!w.length;$('aiW').textContent=w.join('\n');
+ $('aiH').textContent=(!s.on?'':s.first?'المجاني يعمل أولًا، ثم Claude.':'✓ Claude يعمل أولًا، والمجاني احتياطي عند تعطله أو نفاد الرصيد.')+' أمس: '+y[2]+' من الرصيد، '+y[1]+' من المجاني. العدد للطلبات، وقد يحتاج التقرير أكثر من طلب.'}catch(e){}}
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let L;try{L=JSON.parse(await f.text());if(L&&L.items)L=L.items;if(!Array.isArray(L)||!L.length||!L[0].code)throw 0}catch(x){toast('هذا ليس ملف نسخة احتياطية. اسم الملف يبدأ بـ codes_');return}
+ let a=0,h=0,b=0;const o=$('impO');o.hidden=false;try{for(let i=0;i<L.length;i+=100){o.textContent='جارٍ الفحص: '+Math.min(i+100,L.length)+' من '+L.length;const j=await api('import',{items:L.slice(i,i+100)});if(!j.ok)throw new Error(j.err==='invalid'?'حدّثي كود الخادم أولًا':'توقفت الاستعادة');a+=j.add;h+=j.have;b+=j.bad}
+  o.textContent='✓ انتهى الفحص. أُعيد '+a+' كود ناقص، و'+h+' موجود أصلًا ولم يتغير'+(b?'، و'+b+' غير صالح':'')+'.';load()}catch(x){o.textContent='لم تكتمل: '+x.message+'. أُعيد حتى الآن '+a+'. يمكن تكرار الاستعادة بأمان.'}};
 if($('w').value&&PW)$('in').click();
 let NEW=[];
 $('pr').onchange=()=>{const v=$('pr').value;$('schBox').hidden=!/^school/.test(v);$('seatBox').hidden=v!=='school'};
@@ -94,7 +114,7 @@ function dl(name,rows){const b=new Blob(['﻿'+rows.map(r=>r.map(c=>'"'+String(c
 $('csv').onclick=()=>dl('codes-'+Date.now()+'.csv',[['code'],...NEW.map(c=>[c])]);
 $('exAll').onclick=()=>dl('all-codes.csv',[['الكود','الجوال','المنتج','الأجهزة','الحالة','ملاحظة','تاريخ الإنشاء','نهاية الاشتراك'],...ITEMS.map(i=>[i.code,i.ph||'',PN[i.p]||i.p,(i.d||[]).length,i.x?'موقوف':'فعّال',i.n||'',fd(i.t),i.exp?fd(i.exp):'دائم'])]);
 async function load(){try{const j=await api('list');if(j.ok){ITEMS=j.items;draw()}}catch(e){toast(e.message)}}
-$('rf').onclick=load;$('q').oninput=draw;$('fl').onchange=draw;
+$('rf').onclick=()=>{load();ai()};$('q').oninput=draw;$('fl').onchange=draw;
 function draw(){const q=$('q').value.trim().toUpperCase(),f=$('fl').value;
  const used=ITEMS.filter(i=>(i.d||[]).length),full=ITEMS.filter(i=>(i.d||[]).length>=(i.max||MAX)),off=ITEMS.filter(i=>i.x);
  $('st').innerHTML=`<div><b>${ITEMS.length}</b><span>أكواد مسجّلة</span></div><div><b>${ITEMS.length-used.length}</b><span>لم يُفعَّل بعد</span></div><div><b>${used.length}</b><span>مستخدم</span></div><div><b>${off.length}</b><span>موقوف</span></div>`;
